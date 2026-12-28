@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="744" viewBox="0 0 1180 744">
+<rect width="1180" height="744" rx="10" fill="#0d1117"/>
+<circle cx="22" cy="22" r="6" fill="#f85149"/><circle cx="44" cy="22" r="6" fill="#d29922"/><circle cx="66" cy="22" r="6" fill="#3fb950"/>
+<text x="90" y="27" font-family="monospace" font-size="13" fill="#8b949e">whydidit — actual output, examples/fixtures/nginx-502</text>
+<text x="20" y="58" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#3fb950" xml:space="preserve">$ whydidit diagnose --source examples/fixtures/nginx-502</text>
+<text x="20" y="77" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="20" y="96" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#58a6ff" xml:space="preserve">WHYDIDIT — INCIDENT DIAGNOSTICS</text>
+<text x="20" y="115" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">Incident: Nginx upstream failures (connection refused)</text>
+<text x="20" y="134" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">Time range: all events in source (28/12/2026, 14:01:58 → 28/12/2026, 14:02:19)</text>
+<text x="20" y="153" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">Events analyzed: 11</text>
+<text x="20" y="172" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="20" y="191" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">Most likely: The upstream application at 127.0.0.1:3000 was not accepting connections, so Nginx returned 502 Bad Gateway to clients.</text>
+<text x="20" y="210" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="20" y="229" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#58a6ff" xml:space="preserve">SOURCES</text>
+<text x="20" y="248" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">  [ok] examples/fixtures/nginx-502 — 3 file(s) (11 events)</text>
+<text x="20" y="267" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="20" y="286" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">1. [F-001] Nginx upstream failures (connection refused)</text>
+<text x="20" y="305" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="20" y="324" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#58a6ff" xml:space="preserve">LIKELY CAUSE</text>
+<text x="20" y="343" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">  The upstream application at 127.0.0.1:3000 was not accepting connections, so Nginx returned 502 Bad Gateway to clients.</text>
+<text x="20" y="362" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="20" y="381" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#58a6ff" xml:space="preserve">CONFIDENCE</text>
+<text x="20" y="400" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#f85149" xml:space="preserve">  HIGH (evidence score 86/100 — not a probability) — Strong, corroborated evidence from multiple signals.</text>
+<text x="20" y="419" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">  Rule: nginx-upstream-unavailable v1.0.0  |  Run &quot;whydidit explain F-001&quot; for the scoring breakdown.</text>
+<text x="20" y="438" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">  Affected: myapp.service, nginx</text>
+<text x="20" y="457" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve">  Likely impact: Requests proxied through Nginx fail with HTTP 502 while the upstream is down.</text>
+<text x="20" y="476" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="20" y="495" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#58a6ff" xml:space="preserve">SUPPORTING EVIDENCE</text>
+<text x="20" y="514" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffa198" xml:space="preserve">  14:02:09  ERROR    [myapp.service] Error: connect ECONNREFUSED 127.0.0.1:5432</text>
+<text x="20" y="533" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffa198" xml:space="preserve">  14:02:10  ERROR    [myapp.service] myapp.service: Main process exited, code=exited, status=1/FAILURE</text>
+<text x="20" y="552" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffa198" xml:space="preserve">  14:02:10  ERROR    [myapp.service] myapp.service: Failed with result &#x27;exit-code&#x27;.</text>
+<text x="20" y="571" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffa198" xml:space="preserve">  14:02:10  ERROR    [myapp.service] Failed to start myapp.service - MyApp API server.</text>
+<text x="20" y="590" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffa198" xml:space="preserve">  14:02:11  ERROR    [nginx] connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.10, server: </text>
+<text x="20" y="609" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffa198" xml:space="preserve">  14:02:11  ERROR    [nginx] GET / -&gt; HTTP 502</text>
+<text x="20" y="628" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffa198" xml:space="preserve">  14:02:13  ERROR    [nginx] connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.11, server: </text>
+<text x="20" y="647" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffa198" xml:space="preserve">  14:02:13  ERROR    [nginx] GET /api/users -&gt; HTTP 502</text>
+<text x="20" y="666" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffa198" xml:space="preserve">  14:02:19  ERROR    [nginx] connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.12, server: </text>
+<text x="20" y="685" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffa198" xml:space="preserve">  14:02:19  ERROR    [nginx] POST /login -&gt; HTTP 502</text>
+<text x="20" y="704" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="20" y="723" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#58a6ff" xml:space="preserve">OTHER POSSIBILITIES</text>
+</svg>

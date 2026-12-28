@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rootshahed/whydidit/blob/main/docs/report-schema.json",
+  "title": "WhyDidIt diagnostic report",
+  "type": "object",
+  "required": ["schemaVersion", "tool", "generatedAt", "incident", "verdict", "summary", "sources", "eventCount", "truncated", "timeline", "findings", "limitations"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": { "name": { "const": "whydidit" }, "version": { "type": "string" } }
+    },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "incident": {
+      "type": "object",
+      "required": ["title", "timeRange", "service", "container"],
+      "properties": {
+        "title": { "type": "string" },
+        "timeRange": {
+          "type": "object",
+          "required": ["from", "to", "description"],
+          "properties": {
+            "from": { "type": ["string", "null"] },
+            "to": { "type": ["string", "null"] },
+            "description": { "type": "string" }
+          }
+        },
+        "service": { "type": ["string", "null"] },
+        "container": { "type": ["string", "null"] }
+      }
+    },
+    "verdict": { "enum": ["findings", "inconclusive", "no-failures-detected"] },
+    "summary": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "label", "status", "detail", "eventCount"],
+        "properties": {
+          "kind": { "type": "string" },
+          "label": { "type": "string" },
+          "status": { "enum": ["ok", "unavailable", "error", "skipped", "truncated"] },
+          "detail": { "type": "string" },
+          "eventCount": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "eventCount": { "type": "integer", "minimum": 0 },
+    "truncated": { "type": "boolean" },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "timestamp", "source", "sourceLabel", "service", "severity", "eventType", "message", "correlationKeys", "metadata", "occurrences"],
+        "properties": {
+          "id": { "type": "string" },
+          "timestamp": { "type": ["string", "null"] },
+          "source": { "type": "string" },
+          "sourceLabel": { "type": "string" },
+          "service": { "type": ["string", "null"] },
+          "severity": { "enum": ["debug", "info", "warning", "error", "critical"] },
+          "eventType": { "type": "string" },
+          "message": { "type": "string" },
+          "host": { "type": ["string", "null"] },
+          "processId": { "type": ["integer", "null"] },
+          "containerId": { "type": ["string", "null"] },
+          "correlationKeys": { "type": "array", "items": { "type": "string" } },
+          "metadata": { "type": "object" },
+          "occurrences": { "type": "integer", "minimum": 1 },
+          "firstSeen": { "type": ["string", "null"] },
+          "lastSeen": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "ruleId", "ruleVersion", "title", "suspectedCause", "confidence", "supportingEvidence", "contradictingEvidence", "affectedServices", "likelyImpact", "nextChecks", "remediation", "missingEvidence", "competingHypotheses", "limitations"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^F-[0-9]+$" },
+          "ruleId": { "type": "string" },
+          "ruleVersion": { "type": "string" },
+          "title": { "type": "string" },
+          "suspectedCause": { "type": "string" },
+          "confidence": {
+            "type": "object",
+            "required": ["score", "category", "explanation", "factors"],
+            "properties": {
+              "score": { "type": "number", "minimum": 0, "maximum": 100 },
+              "category": { "enum": ["low", "moderate", "high"] },
+              "explanation": { "type": "string" },
+              "factors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["label", "points"],
+                  "properties": {
+                    "label": { "type": "string" },
+                    "points": { "type": "number" }
+                  }
+                }
+              }
+            }
+          },
+          "supportingEvidence": { "type": "array", "items": { "type": "string" } },
+          "contradictingEvidence": { "type": "array", "items": { "type": "string" } },
+          "affectedServices": { "type": "array", "items": { "type": "string" } },
+          "likelyImpact": { "type": "string" },
+          "nextChecks": { "type": "array", "items": { "type": "string" } },
+          "remediation": { "type": "array", "items": { "type": "string" } },
+          "missingEvidence": { "type": "array", "items": { "type": "string" } },
+          "competingHypotheses": { "type": "array", "items": { "type": "string" } },
+          "limitations": { "type": "array", "items": { "type": "string" } },
+          "firstEvidenceAt": { "type": ["string", "null"] },
+          "lastEvidenceAt": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

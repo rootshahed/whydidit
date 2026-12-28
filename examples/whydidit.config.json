@@ -1,0 +1,7 @@
+{
+  "maxEvents": 20000,
+  "maxInputBytes": 67108864,
+  "maxBundleBytes": 52428800,
+  "correlationWindowMinutes": 10,
+  "commandTimeoutMs": 15000
+}

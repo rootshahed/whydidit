@@ -1,0 +1,3 @@
+2026/12/28 14:02:11 [error] 1234#1234: *881 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.10, server: example.com, request: "GET / HTTP/1.1", upstream: "http://127.0.0.1:3000/", host: "example.com"
+2026/12/28 14:02:13 [error] 1234#1234: *882 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.11, server: example.com, request: "GET /api/users HTTP/1.1", upstream: "http://127.0.0.1:3000/api/users", host: "example.com"
+2026/12/28 14:02:19 [error] 1234#1234: *883 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.12, server: example.com, request: "POST /login HTTP/1.1", upstream: "http://127.0.0.1:3000/login", host: "example.com"

@@ -1,0 +1,64 @@
+WHYDIDIT — INCIDENT DIAGNOSTICS
+Incident: Nginx upstream failures (connection refused)
+Time range: all events in source (28/12/2026, 14:01:58 → 28/12/2026, 14:02:19)
+Events analyzed: 11
+
+Most likely: The upstream application at 127.0.0.1:3000 was not accepting connections, so Nginx returned 502 Bad Gateway to clients. Confidence: high (evidence score 86/100). 
+
+SOURCES
+  [ok] examples/fixtures/nginx-502 — 3 file(s) (11 events)
+
+1. [F-001] Nginx upstream failures (connection refused)
+
+LIKELY CAUSE
+  The upstream application at 127.0.0.1:3000 was not accepting connections, so Nginx returned 502 Bad Gateway to clients.
+
+CONFIDENCE
+  HIGH (evidence score 86/100 — not a probability) — Strong, corroborated evidence from multiple signals.
+  Rule: nginx-upstream-unavailable v1.0.0  |  Run "whydidit explain F-001" for the scoring breakdown.
+  Affected: myapp.service, nginx
+  Likely impact: Requests proxied through Nginx fail with HTTP 502 while the upstream is down.
+
+SUPPORTING EVIDENCE
+  14:02:09  ERROR    [myapp.service] Error: connect ECONNREFUSED 127.0.0.1:5432
+  14:02:10  ERROR    [myapp.service] myapp.service: Main process exited, code=exited, status=1/FAILURE
+  14:02:10  ERROR    [myapp.service] myapp.service: Failed with result 'exit-code'.
+  14:02:10  ERROR    [myapp.service] Failed to start myapp.service - MyApp API server.
+  14:02:11  ERROR    [nginx] connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.10, server: example.com, request: "GET / HTTP/1.1", upstream: "http://127.0.0.1:3000/", host: "example.com"
+  14:02:11  ERROR    [nginx] GET / -> HTTP 502
+  14:02:13  ERROR    [nginx] connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.11, server: example.com, request: "GET /api/users HTTP/1.1", upstream: "http://127.0.0.1:3000/api/users", host: "example.com"
+  14:02:13  ERROR    [nginx] GET /api/users -> HTTP 502
+  14:02:19  ERROR    [nginx] connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.12, server: example.com, request: "POST /login HTTP/1.1", upstream: "http://127.0.0.1:3000/login", host: "example.com"
+  14:02:19  ERROR    [nginx] POST /login -> HTTP 502
+
+OTHER POSSIBILITIES
+  - A firewall or bind-address change could also refuse connections without the app crashing.
+
+WHAT TO CHECK NEXT
+  1. Check the upstream service status (systemctl status <service> / docker ps).
+  2. Verify the upstream address and port in the Nginx config match where the app actually listens (ss -tlnp).
+  3. Review the application startup logs around the first refusal.
+
+POSSIBLE FIXES (review before running anything)
+  - Start or fix the upstream application; Nginx itself is reporting, not causing, the refusal.
+  - If the app moved ports, update the proxy_pass/upstream config and reload Nginx (nginx -t && systemctl reload nginx).
+
+------------------------------------------------------------------------
+
+TIMELINE (warnings and errors)
+  14:02:09  ERROR    [myapp.service] Error: connect ECONNREFUSED 127.0.0.1:5432
+  14:02:10  ERROR    [myapp.service] myapp.service: Main process exited, code=exited, status=1/FAILURE
+  14:02:10  ERROR    [myapp.service] myapp.service: Failed with result 'exit-code'.
+  14:02:10  ERROR    [myapp.service] Failed to start myapp.service - MyApp API server.
+  14:02:11  ERROR    [nginx] GET / -> HTTP 502
+  14:02:11  ERROR    [nginx] connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.10, server: example.com, request: "GET / HTTP/1.1", upstream: "http://127.0.0.1:3000/", host: "example.com"
+  14:02:13  ERROR    [nginx] GET /api/users -> HTTP 502
+  14:02:13  ERROR    [nginx] connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.11, server: example.com, request: "GET /api/users HTTP/1.1", upstream: "http://127.0.0.1:3000/api/users", host: "example.com"
+  14:02:19  ERROR    [nginx] POST /login -> HTTP 502
+  14:02:19  ERROR    [nginx] connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.12, server: example.com, request: "POST /login HTTP/1.1", upstream: "http://127.0.0.1:3000/login", host: "example.com"
+
+ANALYSIS LIMITATIONS
+  - No deployment history was available, so the analysis cannot tell whether a deploy triggered the failure.
+  - Correlation shows events that align in time and identity; it does not by itself prove causation.
+
+WhyDidIt is read-only: it never restarts services, edits config, or deletes files. Suggested commands are for you to review and run manually.

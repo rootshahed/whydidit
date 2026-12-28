@@ -1,0 +1,4 @@
+2026-12-28T11:40:02+06:00 container api memory usage climbing: 480MiB / 512MiB
+2026-12-28T11:41:15+06:00 Container api OOMKilled=true exit code 137
+2026-12-28T11:41:16+06:00 container api exited with code 137
+2026-12-28T11:41:20+06:00 container api health check status: unhealthy

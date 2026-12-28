@@ -1,0 +1,60 @@
+{
+  "author": "rootshahed",
+  "bin": {
+    "whydidit": "dist/cli.js"
+  },
+  "bugs": {
+    "url": "https://github.com/rootshahed/whydidit/issues"
+  },
+  "description": "Local-first production debugging assistant that correlates logs and system events to explain why things failed.",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/rootshahed/whydidit",
+  "keywords": [
+    "linux",
+    "devops",
+    "diagnostics",
+    "logs",
+    "nginx",
+    "systemd",
+    "docker",
+    "sre"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "name": "whydidit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rootshahed/whydidit.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "lint": "npm run typecheck && node scripts/check-style.mjs",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js",
+    "benchmark": "npm run build && node scripts/benchmark.mjs",
+    "prepack": "npm run build"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}

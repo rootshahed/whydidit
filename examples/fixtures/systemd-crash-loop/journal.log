@@ -1,0 +1,12 @@
+Dec 28 09:15:01 web1 myapp[3101]: Error: listen EADDRINUSE: address already in use :::3000
+Dec 28 09:15:01 web1 systemd[1]: myapp.service: Main process exited, code=exited, status=1/FAILURE
+Dec 28 09:15:01 web1 systemd[1]: myapp.service: Failed with result 'exit-code'.
+Dec 28 09:15:06 web1 systemd[1]: myapp.service: Scheduled restart job, restart counter is at 1.
+Dec 28 09:15:07 web1 myapp[3102]: Error: listen EADDRINUSE: address already in use :::3000
+Dec 28 09:15:07 web1 systemd[1]: myapp.service: Main process exited, code=exited, status=1/FAILURE
+Dec 28 09:15:12 web1 systemd[1]: myapp.service: Scheduled restart job, restart counter is at 2.
+Dec 28 09:15:13 web1 myapp[3103]: Error: listen EADDRINUSE: address already in use :::3000
+Dec 28 09:15:13 web1 systemd[1]: myapp.service: Main process exited, code=exited, status=1/FAILURE
+Dec 28 09:15:18 web1 systemd[1]: myapp.service: Scheduled restart job, restart counter is at 3.
+Dec 28 09:15:19 web1 systemd[1]: myapp.service: Start request repeated too quickly.
+Dec 28 09:15:19 web1 systemd[1]: Failed to start myapp.service - MyApp API server.

@@ -1,0 +1,4 @@
+Dec 28 14:02:09 web1 myapp[2210]: Error: connect ECONNREFUSED 127.0.0.1:5432
+Dec 28 14:02:10 web1 systemd[1]: myapp.service: Main process exited, code=exited, status=1/FAILURE
+Dec 28 14:02:10 web1 systemd[1]: myapp.service: Failed with result 'exit-code'.
+Dec 28 14:02:10 web1 systemd[1]: Failed to start myapp.service - MyApp API server.

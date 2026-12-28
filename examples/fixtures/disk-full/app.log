@@ -1,0 +1,4 @@
+2026-12-28T08:20:01+06:00 [api] INFO request completed status=200
+2026-12-28T08:31:44+06:00 [api] Error: ENOSPC: no space left on device, write '/var/log/api/app.log'
+2026-12-28T08:31:45+06:00 [api] Error: ENOSPC: no space left on device, open '/tmp/upload-8812'
+2026-12-28T08:32:02+06:00 [worker] failed to write job result: no space left on device

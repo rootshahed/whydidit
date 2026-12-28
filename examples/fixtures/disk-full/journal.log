@@ -1,0 +1,2 @@
+Dec 28 08:31:40 web1 systemd[1]: var-log.mount: Filesystem /var/log is 100% full
+Dec 28 08:32:10 web1 postgresql[900]: could not write to file "pg_wal/0000000100000000000000A1": No space left on device
